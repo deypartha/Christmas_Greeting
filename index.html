@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b2c">
+<title>A Little Christmas Surprise</title>
+<style>
+:root{--gold:#f5d88b;--cream:#fff8e9;--red:#a92335;--green:#164b3c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream);background:#061827}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#17445a 0%,#0b293d 42%,#061522 100%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.wrap{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:30px 16px}
+.panel{width:min(100%,560px);text-align:center;padding:clamp(25px,6vw,48px) clamp(18px,5vw,42px);border:1px solid rgba(245,216,139,.48);border-radius:26px;background:linear-gradient(155deg,rgba(13,53,64,.92),rgba(5,27,42,.94));box-shadow:0 25px 90px #0008, inset 0 0 40px #d5b56b0c;backdrop-filter:blur(8px)}
+.eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(39px,9vw,62px);line-height:1.02;margin:16px 0 12px;color:#fff2cf;font-weight:normal;text-shadow:0 3px 24px #e6c77a33}
+.sub{font:15px/1.7 system-ui,sans-serif;color:#d8e6e4;max-width:390px;margin:0 auto}
+.ornament{font-size:34px;letter-spacing:12px;margin:18px 0 22px;color:var(--gold)}
+button{font:600 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#182b2a;background:linear-gradient(135deg,#f8e7b5,#d7ae58);border:0;border-radius:999px;padding:15px 25px;cursor:pointer;box-shadow:0 7px 22px #0005;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+.hidden{display:none!important}
+.scratch-shell{position:relative;width:min(100%,390px);height:190px;margin:26px auto 16px;border-radius:18px;overflow:hidden;border:1px solid #e8cc86;box-shadow:0 12px 35px #0006;background:linear-gradient(135deg,#f8e9c3,#d8b86c);touch-action:none}
+.reveal-under{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#173c35;background:radial-gradient(circle at 50% 35%,#fff9e8,#e9d49a)}
+.reveal-under strong{font-size:clamp(24px,6vw,34px);font-weight:normal}
+.reveal-under span{display:block;font:12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-top:9px}
+#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hint{font:12px/1.6 system-ui,sans-serif;color:#c9d8d7}
+.progress{height:4px;width:180px;margin:13px auto 0;background:#ffffff22;border-radius:9px;overflow:hidden}
+.progress i{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}
+.greeting{animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.big-star{font-size:42px;color:var(--gold);margin:12px 0}
+.greeting h2{font-size:clamp(37px,9vw,58px);font-weight:normal;line-height:1.03;color:#fff0c9;margin:10px 0 16px}
+.date{font:600 11px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.message{font-size:19px;line-height:1.65;color:#f3eee0;max-width:420px;margin:20px auto}
+.signature{font:italic 17px Georgia,serif;color:#e9ce8d;margin-top:23px}
+.footer{font:10px system-ui,sans-serif;color:#9fb8b5;letter-spacing:.13em;margin-top:28px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{background:radial-gradient(circle at 15% 20%,#7b2ff755,transparent 40%),radial-gradient(circle at 85% 30%,#00c2a855,transparent 40%),linear-gradient(180deg,#0b1e5b,#123c7c 55%,#7a1f4a)}
+.panel{border:3px solid #ffd66b;background:linear-gradient(160deg,#b3173ae8,#5b1a6ee8 50%,#0d6b57ee)}
+h1,.greeting h2{color:#fff;text-shadow:0 0 18px #ffd66b,0 3px 0 #c8102e}
+.sub,.hint,.footer{color:#fff}
+button{background:linear-gradient(135deg,#fff0a8,#ffb627)}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #1d5c3a;z-index:6;pointer-events:none}
+.lights i{width:11px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:tw 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes tw{to{opacity:.35}}
+.scene{position:fixed;left:0;right:0;bottom:0;height:90px;background:radial-gradient(60% 100% at 20% 100%,#fff 70%,transparent 71%),radial-gradient(70% 80% at 80% 100%,#dcecff 70%,transparent 71%);display:flex;justify-content:space-around;align-items:flex-end;font-size:38px;pointer-events:none;z-index:1}
+.wrap{padding-bottom:100px}
+#mute{position:fixed;right:12px;bottom:12px;z-index:7;padding:10px 14px}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"><i style="--c:#ff4057;--d:0.0s"></i><i style="--c:#ffd23f;--d:0.3s"></i><i style="--c:#3ddc84;--d:0.6s"></i><i style="--c:#4cc9ff;--d:0.8999999999999999s"></i><i style="--c:#d77bff;--d:0.0s"></i><i style="--c:#ff4057;--d:0.3s"></i><i style="--c:#ffd23f;--d:0.6s"></i><i style="--c:#3ddc84;--d:0.8999999999999999s"></i><i style="--c:#4cc9ff;--d:0.0s"></i><i style="--c:#d77bff;--d:0.3s"></i><i style="--c:#ff4057;--d:0.6s"></i><i style="--c:#ffd23f;--d:0.8999999999999999s"></i><i style="--c:#3ddc84;--d:0.0s"></i><i style="--c:#4cc9ff;--d:0.3s"></i></div>
+<div class="scene" aria-hidden="true"><span>🎄</span><span>⛄</span><span>🎁</span><span>🦌</span><span>🎄</span></div>
+<button id="mute" class="hidden">🔊 Sound</button>
+<main class="wrap">
+<section class="panel" id="welcome">
+  <div class="eyebrow">A little surprise, just for you</div>
+  <div class="ornament">✦ ❄ ✦</div>
+  <h1>Let it snow</h1>
+  <p class="sub">A tiny moment of Christmas magic is waiting for you. Take a breath, enjoy the snowfall, and unwrap your greeting.</p>
+  <div class="ornament">❄</div>
+  <button id="begin">Open your Christmas surprise</button>
+</section>
+
+<section class="panel hidden" id="scratchStage">
+  <div class="eyebrow">Your Christmas surprise</div>
+  <h1 style="font-size:clamp(32px,8vw,47px)">A gift for you</h1>
+  <p class="sub">Scratch the golden card with your finger or mouse to reveal your Christmas wish.</p>
+  <div class="scratch-shell" id="scratchShell">
+    <div class="reveal-under"><div><strong>✨ Merry Christmas! ✨</strong><span>Your little surprise awaits</span></div></div>
+    <canvas id="scratch"></canvas>
+  </div>
+  <div class="hint" id="hint">Scratch away the gold to reveal your greeting</div>
+  <div class="progress"><i id="progress"></i></div>
+</section>
+
+<section class="panel hidden greeting" id="final">
+  <div class="eyebrow">A warm wish from the heart</div>
+  <div class="big-star">🎅 🎄 🔔</div>
+  <div class="date">25 December 2026</div>
+  <h2>Merry<br>Christmas!</h2>
+  <div class="ornament">❄ ✦ ❄</div>
+  <p class="message">May your home be filled with love, your heart with happiness, and your days with peace and laughter.<br><br>Best wishes to you and your family. May the season bring you countless blessings and beautiful memories.</p>
+  <div class="signature">With warmest wishes ♡</div>
+  <div class="footer">SHARE THE JOY • SPREAD THE CHRISTMAS MAGIC</div>
+  <button id="again" style="margin-top:25px">Enjoy the snowfall again</button>
+</section>
+</main>
+<script>
+(() => {
+ const snow=document.getElementById('snow'),ctx=snow.getContext('2d');
+ let flakes=[],w=0,h=0,raf;
+ function resize(){w=snow.width=innerWidth*devicePixelRatio;h=snow.height=innerHeight*devicePixelRatio;snow.style.width=innerWidth+'px';snow.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;flakes=Array.from({length:Math.min(130,Math.floor(w/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.3+.5,s:Math.random()*1.1+.35,d:Math.random()*1.2-.6,a:Math.random()*.65+.2}))}
+ function snowFrame(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(255,255,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d+Math.sin(f.y/45)*.25;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5}raf=requestAnimationFrame(snowFrame)}
+ addEventListener('resize',resize);resize();snowFrame();
+
+ // Soft music-box tune: "We Wish You a Merry Christmas" (traditional)
+ let ac,master,notes=[],muted=false;const mute=document.getElementById('mute');
+ function unlock(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();master=ac.createGain();master.connect(ac.destination)}ac.resume()}
+ function greet(){if(muted||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Happy Christmas! Best wishes to you and your family.');u.lang='en-GB';u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u)}
+ function stopTune(){window.speechSynthesis&&speechSynthesis.cancel();notes.forEach(o=>{try{o.stop()}catch(e){}});notes=[];mute.classList.add('hidden')}
+ function playTune(){if(!ac)return;stopTune();ac.resume();const F={D:293.66,E:329.63,F:369.99,G:392,A:440,B:493.88,C:523.25};
+  const tune='D1 G1 G.5 A.5 G.5 F.5 E1 E1 E1 A1 A.5 B.5 A.5 G.5 F1 D1 D1 B1 B.5 C.5 B.5 A.5 G1 E1 D.5 D.5 E1 A1 F1 G2'.split(' ');let t=ac.currentTime+.2;
+  for(let n=0;n<2;n++){for(const x of tune){const len=+x.slice(1)*.42;[1,2].forEach(h=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=F[x[0]]*h;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.08/(h*h),t+.03);v.gain.exponentialRampToValueAtTime(.001,t+len+.35);o.connect(v).connect(master);o.start(t);o.stop(t+len+.4);notes.push(o)});t+=len}t+=.8}
+  mute.classList.remove('hidden')}
+ // Some phones only allow speech started by a touch, so prime it on the first tap
+ let primed=false;function prime(){if(primed||!window.speechSynthesis)return;primed=true;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
+ mute.addEventListener('click',()=>{muted=!muted;master.gain.value=muted?0:1;if(muted&&window.speechSynthesis)speechSynthesis.cancel();mute.textContent=muted?'🔇 Muted':'🔊 Sound'});
+ const welcome=document.getElementById('welcome'),stage=document.getElementById('scratchStage'),final=document.getElementById('final');
+ document.getElementById('begin').addEventListener('click',()=>{unlock();prime();welcome.classList.add('hidden');stage.classList.remove('hidden');setupScratch()});
+ document.getElementById('again').addEventListener('click',()=>{stopTune();final.classList.add('hidden');welcome.classList.remove('hidden')});
+ const c=document.getElementById('scratch'),shell=document.getElementById('scratchShell'),g=c.getContext('2d');let drawing=false,revealed=false;
+ function setupScratch(){const r=shell.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;g.setTransform(d,0,0,d,0,0);g.globalCompositeOperation='source-over';const grad=g.createLinearGradient(0,0,r.width,r.height);grad.addColorStop(0,'#f4e1ae');grad.addColorStop(.5,'#e8a93a');grad.addColorStop(1,'#f8e9c6');g.fillStyle=grad;g.fillRect(0,0,r.width,r.height);g.fillStyle='#735c31';g.textAlign='center';g.font='600 13px system-ui';g.fillText('✦  SCRATCH TO REVEAL  ✦',r.width/2,r.height/2-5);g.font='30px Georgia';g.fillText('❄',r.width/2,r.height/2+38);g.globalCompositeOperation='destination-out';revealed=false;document.getElementById('progress').style.width='0%';document.getElementById('hint').textContent='Scratch away the gold to reveal your greeting'}
+ function point(e){const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ function scratch(e){if(!drawing||revealed)return;const p=point(e);g.beginPath();g.arc(p.x,p.y,23,0,Math.PI*2);g.fill();checkProgress()}
+ function checkProgress(){const data=g.getImageData(0,0,c.width,c.height).data;let clear=0;for(let i=3;i<data.length;i+=32)if(data[i]<30)clear++;const pct=clear/(data.length/32)*100;document.getElementById('progress').style.width=Math.min(100,pct)+'%';if(pct>43){revealed=true;unlock();playTune();greet();document.getElementById('hint').textContent='Your greeting is revealed!';c.style.transition='opacity .8s';c.style.opacity='0';setTimeout(()=>{stage.classList.add('hidden');final.classList.remove('hidden');c.style.opacity='1'},850)}}
+ c.addEventListener('pointerdown',e=>{unlock();drawing=true;c.setPointerCapture(e.pointerId);scratch(e)});c.addEventListener('pointermove',scratch);['pointerup','pointercancel','pointerleave'].forEach(ev=>c.addEventListener(ev,()=>drawing=false));
+ })();
+</script>
+</body>
+</html>
